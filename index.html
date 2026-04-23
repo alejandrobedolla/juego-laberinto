@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen Alejandro vFinal - El Laberinto con Minion Asegurado</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        /* Capa de oscuridad (Linterna) */
+        #mask {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: black; 
+            pointer-events: none; 
+            z-index: 10;
+        }
+
+        /* El Tesoro (🏆) - Usamos emoji para asegurar que aparezca sin archivo externo */
+        #tesoro {
+            position: absolute;
+            font-size: 80px;
+            cursor: pointer;
+            z-index: 5;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        /* Pantalla de Ganador */
+        #victoria {
+            display: none;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+            color: #FFD700; /* Dorado */
+            width: 80%;
+        }
+
+        h1 { font-size: 50px; text-shadow: 2px 2px #000; margin-bottom: 10px; }
+        h2 { color: white; margin-top: 0; }
+
+        .gif-celebracion {
+            margin-top: 20px;
+            border: 8px solid #FFD700;
+            border-radius: 20px;
+            box-shadow: 0 0 30px #FFD700;
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mask"></div>
+    
+    <div id="tesoro" onclick="ganar()">🏆</div>
+
+    <div id="victoria">
+        <h1>¡NIVEL HACKER SUPERADO!</h1>
+        <h2>Por Alejandro</h2>
+        
+        <img class="gif-celebracion" alt="Celebración del Minion" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        
+    </div>
+
+    <script>
+        const mask = document.getElementById('mask');
+        const tesoro = document.getElementById('tesoro');
+        const victoria = document.getElementById('victoria');
+        const gif = document.querySelector('.gif-celebracion');
+
+        // Poner el trofeo en un lugar random
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        tesoro.style.left = x + 'px';
+        tesoro.style.top = y + 'px';
+
+        // Lógica de la linterna (mousemove)
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            // Creamos el efecto de círculo transparente
+            mask.style.background = `radial-gradient(circle 140px at ${mouseX}px ${mouseY}px, transparent 0%, rgba(0,0,0,0.99) 100%)`;
+        });
+
+        // Función cuando Alejandro hace clic en el trofeo
+        function ganar() {
+            mask.style.display = 'none'; // Quitar oscuridad
+            tesoro.style.display = 'none'; // Quitar trofeo
+            victoria.style.display = 'block'; // Mostrar feedback
+            document.body.style.background = "radial-gradient(circle, #2c3e50, #000000)";
+
+            // ¡Magia! Cargamos el Minion real DESPUÉS de ganar para asegurar que la linterna no lo revele antes
+            // Usamos un enlace de Tenor por si acaso Giphy sigue bloqueado
+            gif.src = "https://media1.tenor.com/m/Yw_D4DId5PAAAAAC/minions-happy.gif";
+        }
+    </script>
+</body>
+</html>
